@@ -29,7 +29,6 @@ export default function Whiteboard() {
   const zoom = useBoardStore((s) => s.zoom);
   const selection = useBoardStore((s) => s.selection);
   const presence = useBoardStore((s) => s.presence);
-  const me = useBoardStore((s) => s.me);
   const followingUserId = useBoardStore((s) => s.followingUserId);
   const followedCursor = useBoardStore((s) =>
     followingUserId ? s.presence[followingUserId]?.cursor ?? null : null

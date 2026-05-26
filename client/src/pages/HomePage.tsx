@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowRight, Sparkles, Users, Pencil, Loader2, Video, Layers, Share2, Zap } from "lucide-react";
+import { Sparkles, Users, Pencil, Loader2, Video, Layers, Share2, Zap } from "lucide-react";
 import { loadIdentity, saveIdentity, type Identity } from "../lib/auth";
 import { getServerHttpUrl } from "../lib/socket";
 import { colorFromSeed } from "../lib/colors";

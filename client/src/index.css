@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-ink-50 text-ink-900 antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+  }
+
+  /* Stop the page itself from scrolling when the canvas captures wheel events */
+  body.collab-board-active {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium
+      transition-all duration-150 active:scale-[0.98] disabled:cursor-not-allowed
+      disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-ink-900 text-white shadow-soft hover:bg-ink-800;
+  }
+  .btn-ghost {
+    @apply btn text-ink-700 hover:bg-ink-100;
+  }
+  .btn-secondary {
+    @apply btn border border-ink-200 bg-white text-ink-800 shadow-soft hover:bg-ink-50;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-ink-200/70 bg-white/90 shadow-floating
+      backdrop-blur supports-[backdrop-filter]:bg-white/70;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5
+      text-sm text-ink-900 placeholder:text-ink-400 outline-none
+      transition-all focus:border-ink-400 focus:ring-2 focus:ring-ink-200;
+  }
+
+  .tool-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl text-ink-600
+      transition-all hover:bg-ink-100 hover:text-ink-900;
+  }
+  .tool-btn[data-active="true"] {
+    @apply bg-ink-900 text-white hover:bg-ink-900;
+  }
+}
+
+/* Custom thin scrollbar for surfaces that opt in. */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
